@@ -31,7 +31,7 @@ function Home() {
 
       {/* Product Grid Section */}
       <section className="container mx-auto px-6 py-8">
-        <h2 className="text-xl font-semibold mb-4 text-brand">All Products</h2>
+        <h2 className="text-xl font-semibold mb-4 text-gray-900 inline-block border-b-4 border-store-500 pb-1">All products</h2>
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-6">
           {products.filter(p => selectedCategory === 'All' || p.category === selectedCategory).slice(0,12).map(p => <ProductCard key={p.id} product={p} />)}
         </div>
