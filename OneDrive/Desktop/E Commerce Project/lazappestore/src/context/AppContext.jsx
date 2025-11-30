@@ -17,7 +17,14 @@ export function AppContextProvider({ children }){
     }
   })
   // UI design variant (svg/text). Use 'svg' to restore the first design by default.
-  const [designVariant, setDesignVariant] = useState('svg')
+  const [designVariant, setDesignVariant] = useState(() => {
+    try {
+      const raw = localStorage.getItem('lazappestore_design_variant')
+      return raw || 'svg'
+    } catch {
+      return 'svg'
+    }
+  })
 
 
   function addToCart(productId){
@@ -131,6 +138,11 @@ export function AppContextProvider({ children }){
 
   // Address management removed per request. Orders include shipping info in `placeOrder`.
 
+
+  // Persist designVariant changes
+  React.useEffect(() => {
+    try { localStorage.setItem('lazappestore_design_variant', designVariant) } catch (error) { /* ignore */ }
+  }, [designVariant])
 
   const value = { products, addToCart, updateCartQuantity, removeFromCart, cartItems, getCartCount, buyNow, wishlist, toggleWishlist, getWishlistCount, user, login, signup, logout, requestPasswordReset, orders, placeOrder, isCartOpen, openCart, closeCart, designVariant, setDesignVariant }
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>
