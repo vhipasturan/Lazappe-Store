@@ -1,10 +1,8 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { useAppContext } from '../context'
 import Logo from './Logo'
 
 function Footer() {
-  const { designVariant } = useAppContext()
   return (
     <footer className="bg-[#121212] text-white">
       <div className="container mx-auto px-4 py-12">
@@ -42,8 +40,7 @@ function Footer() {
           <div className="flex flex-col items-center text-center">
             {/* Use the central Logo component for consistent branding */}
             <div className="mb-3">
-              {/* Respect app-level design variant to keep logo consistent */}
-              <Logo size="lg" variant={designVariant} />
+              <Logo size="lg" variant="svg" />
             </div>
             <p className="text-gray-400 text-sm max-w-[300px]">
               Our purpose is to sustainably make the pleasure and benefits of shopping accessible to the many.
