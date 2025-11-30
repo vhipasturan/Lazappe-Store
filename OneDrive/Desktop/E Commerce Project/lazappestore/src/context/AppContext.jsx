@@ -141,7 +141,7 @@ export function AppContextProvider({ children }){
 
   // Persist designVariant changes
   React.useEffect(() => {
-    try { localStorage.setItem('lazappestore_design_variant', designVariant) } catch (error) { /* ignore */ }
+    try { localStorage.setItem('lazappestore_design_variant', designVariant) } catch { /* ignore */ }
   }, [designVariant])
 
   const value = { products, addToCart, updateCartQuantity, removeFromCart, cartItems, getCartCount, buyNow, wishlist, toggleWishlist, getWishlistCount, user, login, signup, logout, requestPasswordReset, orders, placeOrder, isCartOpen, openCart, closeCart, designVariant, setDesignVariant }
